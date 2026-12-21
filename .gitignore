@@ -1,0 +1,16 @@
+﻿# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Arduino
+*.hex
+*.elf
