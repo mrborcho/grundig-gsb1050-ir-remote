@@ -18,14 +18,14 @@ class MainActivity : AppCompatActivity() {
     private val CMD_POWER: Int = 0x12       // Encendido / apagado
     private val CMD_AUX: Int = 0x24         // AUX
     private val CMD_BLUETOOTH: Int = 0x26   // Bluetooth
-    private val CMD_OPTICAL: Int = 0x28     // Optico
+    private val CMD_OPTICAL: Int = 0x28     // Óptico
     private val CMD_USB: Int = 0x2C         // USB
     private val CMD_HDMI: Int = 0x2D        // HDMI
     private val CMD_VOL_DOWN: Int = 0x31    // Bajar volumen
     private val CMD_VOL_UP: Int = 0x32      // Subir volumen
     private val CMD_SPORT: Int = 0x36       // Modo Sport
-    private val CMD_MOVIE: Int = 0x39       // Modo Pelicula
-    private val CMD_MUSIC: Int = 0x3B       // Modo Musica
+    private val CMD_MOVIE: Int = 0x39       // Modo Película
+    private val CMD_MUSIC: Int = 0x3B       // Modo Música
     private val CMD_TREBLE_UP: Int = 0x41   // Subir agudos (treble)
     private val CMD_TREBLE_DOWN: Int = 0x43 // Bajar agudos (treble)
     private val CMD_BASS_DOWN: Int = 0x47   // Bajar graves (bass)
@@ -46,7 +46,7 @@ class MainActivity : AppCompatActivity() {
 
         val hasIr = irManager?.hasIrEmitter() == true
         status.text = if (hasIr) {
-            "Listo (emisor IR detectado)"
+            "Listo · emisor IR detectado"
         } else {
             "Este móvil no tiene emisor IR"
         }
@@ -92,7 +92,7 @@ class MainActivity : AppCompatActivity() {
         val pattern = buildNecPattern(address, command)
         // NEC usa portadora de 38kHz
         mgr.transmit(38000, pattern)
-        status.text = "$label enviado"
+        status.text = "Enviado: $label"
     }
 
     /**
